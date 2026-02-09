@@ -1,0 +1,185 @@
+# API Contracts for Frontend-Backend Communication
+
+## Authentication Endpoints
+
+### POST /api/auth/register
+**Description**: Register a new user account
+**Request**:
+```json
+{
+  "email": "user@example.com",
+  "password": "securePassword123",
+  "name": "John Doe"
+}
+```
+**Response (201)**:
+```json
+{
+  "user": {
+    "id": "uuid-string",
+    "email": "user@example.com",
+    "name": "John Doe"
+  },
+  "token": "jwt-token-string"
+}
+```
+**Response (400)**:
+```json
+{
+  "error": "Validation error message"
+}
+```
+
+### POST /api/auth/login
+**Description**: Authenticate user and return JWT token
+**Request**:
+```json
+{
+  "email": "user@example.com",
+  "password": "securePassword123"
+}
+```
+**Response (200)**:
+```json
+{
+  "user": {
+    "id": "uuid-string",
+    "email": "user@example.com",
+    "name": "John Doe"
+  },
+  "token": "jwt-token-string"
+}
+```
+**Response (401)**:
+```json
+{
+  "error": "Invalid credentials"
+}
+```
+
+### POST /api/auth/logout
+**Description**: Invalidate user session
+**Headers**: 
+```
+Authorization: Bearer {jwt-token}
+```
+**Response (200)**:
+```json
+{
+  "message": "Logged out successfully"
+}
+```
+
+## Task Management Endpoints
+
+### GET /api/tasks
+**Description**: Retrieve all tasks for the authenticated user
+**Headers**: 
+```
+Authorization: Bearer {jwt-token}
+```
+**Response (200)**:
+```json
+[
+  {
+    "id": "uuid-string",
+    "title": "Sample task",
+    "description": "Task description",
+    "completed": false,
+    "userId": "user-uuid",
+    "createdAt": "2026-02-06T10:00:00Z",
+    "updatedAt": "2026-02-06T10:00:00Z",
+    "dueDate": "2026-02-10T10:00:00Z"
+  }
+]
+```
+
+### POST /api/tasks
+**Description**: Create a new task for the authenticated user
+**Headers**: 
+```
+Authorization: Bearer {jwt-token}
+```
+**Request**:
+```json
+{
+  "title": "New task",
+  "description": "Task description",
+  "dueDate": "2026-02-10T10:00:00Z"
+}
+```
+**Response (201)**:
+```json
+{
+  "id": "uuid-string",
+  "title": "New task",
+  "description": "Task description",
+  "completed": false,
+  "userId": "user-uuid",
+  "createdAt": "2026-02-06T10:00:00Z",
+  "updatedAt": "2026-02-06T10:00:00Z",
+  "dueDate": "2026-02-10T10:00:00Z"
+}
+```
+
+### PUT /api/tasks/{taskId}
+**Description**: Update an existing task
+**Headers**: 
+```
+Authorization: Bearer {jwt-token}
+```
+**Request**:
+```json
+{
+  "title": "Updated task",
+  "description": "Updated description",
+  "completed": true,
+  "dueDate": "2026-02-10T10:00:00Z"
+}
+```
+**Response (200)**:
+```json
+{
+  "id": "task-uuid",
+  "title": "Updated task",
+  "description": "Updated description",
+  "completed": true,
+  "userId": "user-uuid",
+  "createdAt": "2026-02-06T10:00:00Z",
+  "updatedAt": "2026-02-06T11:00:00Z",
+  "dueDate": "2026-02-10T10:00:00Z"
+}
+```
+
+### DELETE /api/tasks/{taskId}
+**Description**: Delete a task
+**Headers**: 
+```
+Authorization: Bearer {jwt-token}
+```
+**Response (200)**:
+```json
+{
+  "message": "Task deleted successfully"
+}
+```
+
+### PATCH /api/tasks/{taskId}/toggle
+**Description**: Toggle the completion status of a task
+**Headers**: 
+```
+Authorization: Bearer {jwt-token}
+```
+**Response (200)**:
+```json
+{
+  "id": "task-uuid",
+  "title": "Task title",
+  "description": "Task description",
+  "completed": true,
+  "userId": "user-uuid",
+  "createdAt": "2026-02-06T10:00:00Z",
+  "updatedAt": "2026-02-06T11:00:00Z",
+  "dueDate": "2026-02-10T10:00:00Z"
+}
+```
